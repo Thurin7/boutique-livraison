@@ -2,8 +2,12 @@ import { describe, it, expect } from 'vitest'
 import { calculerFrais, calculerFraisRetrait } from '../src/livraison.js'
 
 describe('calculerFrais', () => {
-  it('facture 4,90 € sous 50 €', () => {
+    it('facture 4,90 € sous 50 €', () => {
     expect(calculerFrais(30)).toBe(4.9)
+  })
+
+  it('facture 4,90 € pour un panier de 49,99 €', () => {
+    expect(calculerFrais(49.99)).toBe(4.9)
   })
 
   it('offre la livraison à partir de 50 €', () => {
